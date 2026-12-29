@@ -1,6 +1,6 @@
 # NTK Mihon Extension Repository
 
-Personal Mihon repository containing NTK v1.4.33.
+Personal Mihon repository containing NTK v1.4.34.
 
 Repository URL for Mihon:
 
@@ -8,25 +8,14 @@ Repository URL for Mihon:
 https://raw.githubusercontent.com/in71-king/NTK-Mihon-Extension/refs/heads/main/index.min.json
 ```
 
-## Upload with GitHub Codespaces
+## Version 1.4.34
 
-Open a Codespace for the `NTK-Mihon-Extension` repository, upload
-`ntk-mihon-repository-v1.4.33.zip`, then run:
+Both sources now use https://toki45.com. Catalog requests retry connection resets up to three times. Complete interactive verification in Mihon WebView when prompted.
 
-```bash
-unzip -o ntk-mihon-repository-v1.4.33.zip
-git add apk icon index.json index.min.json README.md
-git commit -m "Publish NTK v1.4.33"
-git push origin main
-```
+## Signing change
 
-The ZIP contains repository contents at its root, so do not place them inside an
-extra folder.
+This build uses a different Android debug signing certificate from 1.4.33. Back up Mihon first. Remove the old NTK extension only and install the new version. If Mihon rejects the changed repository key, remove and re-add the repository after checking the new certificate.
 
-## Signing limitation
+Certificate SHA-256 `10a6b25482c63827665e618c242e4c3046fa31847e8a0b44382559c1380607d0`
 
-This APK is signed with the temporary Android debug certificate from the
-successful workflow run. The index matches that certificate. A future APK built
-in a different workflow run may use a different certificate and therefore may
-not update this installation. For reliable future updates, configure a
-persistent release signing key before publishing a later version.
+APK SHA-256 `220d6bd4571b49b7b585d843ead0a960bc818c747c36a60f8180268591dbe3fd`
